@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dede's Day</title>
+    <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@100..900&display=swap" rel="stylesheet">
+    <style> 
+        body{
+            background-image: url(assets/Scan-130729-0005.jpeg);
+            background-repeat: repeat;
+        }
+        header{
+        
+            text-align: center;
+            
+        }     
+        .bitcount-prop-single {
+        font-family: "Bitcount Prop Single", system-ui;
+        font-weight: 4px;
+        font-style: normal;
+        font-size: 80px;
+        text-align: center;
+        margin: 0%;
+        color: pink;
+        
+        margin-top:30px;
+        }
+        body, div{
+            margin: 0%;
+        }
+        main{
+            display:grid ;
+            grid-template-columns: 1fr 2fr;
+            width: 100%;
+            height: 80vh;
+        }
+        .camera{
+            display: flex;
+            justify-content: left;
+            align-items: center;
+        }
+        .luar{
+            width: 60%;
+            border: 8px pink solid;
+            box-shadow: 1px 1px 20px 1px pink ;
+            
+        }
+        .middle{
+            
+            border: 15px pink dashed;
+        }
+        .dalam{
+           
+            border: 8px pink solid;
+        }
+        img{
+            width: 100%;
+        }
+
+        .plate{
+            background-color: rgb(24, 36, 46);
+            position: absolute;
+            width: 250px;
+            height: 200px;
+            inset-inline-start: 180px;
+            border-radius: 50%;
+            inset-block-start: 300px;
+            z-index: 1;
+            box-shadow: -5px 5px 5px 5px rgba(24, 36, 46, 0.307);
+        }
+        .base_cake{
+            position: absolute;
+            width: 200px;
+            height: 150px;
+            background-color: #f7afa8;
+            inset-inline-start: 205px;
+            border-radius: 10px 10px 90% 90%;
+            inset-block-start: 320px;
+            z-index: 2;
+            perspective: 200px;
+            background-image: url(assets/Desain\ tanpa\ judul\ \(9\).png);
+           
+            
+        }
+        .filling{
+            position: absolute;
+            width: 200px;
+            height: 150px;
+            background-color: #efebe1;
+            inset-inline-start: 205px;
+            border-radius: 100px 100px 90% 90%;
+            inset-block-start: 260px;
+            z-index: 3;
+            perspective: 10px;
+        }
+        .upcake{
+            position: absolute;
+            width: 200px;
+            height: 150px;
+            background-color: #f7afa8;
+            inset-inline-start: 205px;
+            border-radius: 100px 100px 90% 90%;
+            inset-block-start: 250px;
+            z-index: 4;
+            perspective: 200px;
+            background-image: url(assets/Desain\ tanpa\ judul\ \(9\).png);
+            
+            
+        }
+        .krim_atas{
+            position: absolute;
+            width: 200px;
+            height: 100px;
+            background-color: #efebe1;
+            inset-inline-start: 205px;
+            border-radius: 100% 100% 90% 90%;
+            inset-block-start: 240px;
+            z-index: 7;
+            box-shadow: 0px 5px 10px -5px #b7967a47 inset, -2px 0px 10px -5px #b7957a55 inset, 0px -1px 10px 0px #fffcf4 inset;
+            
+        }
+        .mata1{
+            background-color: #fafaf9;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            z-index: 6 ;
+            position: absolute;
+            inset-block-start: 98px;
+            inset-inline-start: 65px;
+            border-top: 2px #1d1a1d solid;
+            border-left: 2px #1d1a1d solid;
+            border-right: 8px #1d1a1d solid;
+            border-bottom: 8px #1d1a1d solid; 
+        }
+        .mata2{
+            background-color: #fafaf9;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            z-index: 6 !important;
+            position: absolute;
+            inset-block-start: 98px;
+            inset-inline-start: 120px;
+            border-top: 2px #1d1a1d solid;
+            border-left: 2px #1d1a1d solid;
+            border-right: 8px #1d1a1d solid;
+            border-bottom: 8px #1d1a1d solid; 
+
+        }
+        .hidung{
+            background-color: #76161a;
+            width: 25px;
+            height: 20px;
+            position: absolute;
+            z-index: 6;
+            inset-block-start: 105px;
+            inset-inline-start: 88px;
+            border-radius: 40% 40% 50% 50%;
+        }
+        .mulut{
+            background-color: #f2f2f2;
+            width: 10px;
+            height: 3px;
+            position: absolute;
+            z-index: 6;
+            inset-block-start: 129px;
+            inset-inline-start: 91px;
+            border-radius: 20% 20% 80% 80%;
+            border-left: 5px #a72530 solid ;
+            border-bottom: 8px #a72530 solid ;
+            border-right: 5px #a72530 solid ;
+        }
+        .inner1{
+            position: absolute;
+            z-index:6 !important;
+            width: 50px;
+            height: 30px;
+            background-color:  #efebe1;
+            inset-inline-start: 205px;
+            
+            inset-block-start: 300px;
+            border-radius: 0% 0% 100% 0%;
+
+            
+        }
+        .inner2{
+            position: absolute;
+            z-index:6 !important;
+            width: 60px;
+            height: 70px;
+            background-color:  #efebe1;
+            inset-inline-start: 220px;
+            
+            inset-block-start: 290px;
+            border-radius: 0% 0% 100% 100%;
+            transform: rotate(15deg);
+        }
+        .inner3{
+            position: absolute;
+            z-index:6 !important;
+            width: 70px;
+            height: 70px;
+            background-color:  #efebe1;
+            inset-inline-start: 275px;
+            
+            inset-block-start: 305px;
+            border-radius: 0% 0% 100% 100%;
+        }
+        .inner4{
+            position: absolute;
+            z-index:6 !important;
+            width: 60px;
+            height: 70px;
+            background-color:  #efebe1;
+            inset-inline-start: 340px;
+            
+            inset-block-start: 285px;
+            border-radius: 0% 0% 100% 100%;
+            transform: rotate(-5deg);
+
+        }
+        .inner5{
+            position: absolute;
+            z-index:6 !important;
+            width: 10px;
+            height: 20px;
+            background-color:  #efebe1;
+            inset-inline-start: 395px;
+            
+            inset-block-start: 295px;
+            border-radius: 0% 0% 0% 100%;
+        }
+        .candle .body{
+            width: 20px ;
+            height: 80px;
+            position: absolute;
+            background-color: #ff677e;
+            inset-inline-start: 295px;
+            inset-block-start: 200px;
+            z-index: 8;
+            border-radius: 8px;
+            background-image: url(assets/Desain\ tanpa\ judul\ \(10\).png);
+            box-shadow: 0px 2px 10px 2px #430b0632;
+        }
+       #video {
+            transform: scaleX(-1);
+            
+       }
+       .pipi{
+            width: 25px;
+            height: 15px;
+            position: absolute;
+            z-index: 7;
+            background-color: #ff7287;
+            filter: blur(3px);
+            opacity: 0.5;
+            inset-inline-start: 45px;
+            inset-block-start: 115px;
+            border-radius: 50%;
+       }
+       .pipi2{
+            width: 25px;
+            height: 15px;
+            position: absolute;
+            z-index: 7;
+            background-color: #ff7287;
+            filter: blur(3px);
+            opacity: 0.5;
+            inset-inline-start: 130px;
+            inset-block-start: 118px;
+            border-radius: 50%;
+       }
+       .telinga{
+            width: fit-content;
+            height: fit-content;
+            border-radius: 100% 100% 80% 80%;
+            background-color:#f7afa8 ;
+            position: relative;
+            z-index: 10;
+            border-top: 10px#f7afa8 solid ; 
+            border-left: 5px#f7afa8 solid ; 
+            border-right: 5px#f7afa8 solid ; 
+            inset-inline-start: 340px;
+            inset-block-start: 150px;
+           box-shadow: 0px 2px 2px -1px #430b0632;
+            transform: rotate(10deg);
+       }
+       .inner_telinga, .inner_telinga1{
+            width: 15px;
+            height: 15px;
+            border-radius: 100% 100% 60% 60%;
+            background-color: #efebe1;
+            /* box-shadow: 0px -2px 5px -1px #430b0632, -2px 0px 5px -1px #430b065d , 2px 0px 5px -1px #430b065d; */
+            filter: blur(0.5px);
+            z-index: 100;
+       }
+       .telinga1{
+            width: fit-content;
+            height: fit-content;
+            border-radius: 100% 100% 80% 80%;
+            background-color:#f7afa8 ;
+            position: relative;
+            z-index: 10;
+            border-top: 10px#f7afa8 solid ; 
+            border-left: 5px#f7afa8 solid ; 
+            border-right: 5px#f7afa8 solid ; 
+            inset-inline-start: 240px;
+            inset-block-start: 125px;
+            box-shadow: 0px 2px 2px -1px #430b0632;
+            transform: rotate(-10deg);
+       }
+        .candle .sumbu{
+            width: 1px;
+            height: 5px;
+            background-color: rgb(55, 39, 21);
+            position: absolute;
+            inset-inline-start: 305px;
+            inset-block-start: 193px;
+        }
+        .sumbu::after{
+            content: '';
+            height: 3px;
+            width: 1px;
+            background-color: #f2f2f2;
+            position: absolute;
+            inset-block-start: 5px;
+        }
+        
+        .putih{
+            width:10px;
+            height: 20px;
+            position: absolute;
+            position: absolute;
+            inset-inline-start: 301px;
+            inset-block-start: 177px;
+            border-top-left-radius: 500%;
+            border-bottom-left-radius: 50px;
+            border-top-right-radius: 500%;
+            border-bottom-right-radius: 50px;
+            background-color: white;
+            transform: skewY(-10deg);
+            box-shadow: 
+                0px 0px 300000px 0px rgb(255, 145, 0),
+                0px -5px 10px 0px white,
+                0px -2px 2px 0px yellow,
+                0px -6px 2px 0px rgb(255, 115, 0),
+                0px 1px 2px 0px yellow,
+                1px 0px 1px 0px rgb(255, 115, 0),
+                -1px 0px 1px 0px rgb(255, 115, 0),
+                0px -20px 20px orange,
+                0px 0px 20px 0px gold,        
+                0 0px 50px 15px orange;     
+        }
+        .nyala-kedip {
+            animation: 
+                up 2s infinite alternate,
+                kedip 0.1s infinite;
+        }
+
+        @keyframes up{
+            20%{
+                box-shadow: 
+                0px 0px 300000px 0px rgb(255, 145, 0),
+                0px -5px 10px 0px white,
+                0px -3px 2px 0px yellow,
+                0px -8px 2px 0px rgb(255, 115, 0),
+                0px 1px 2px 0px yellow,
+                1px 0px 1px 0px rgb(255, 115, 0),
+                -1px 0px 1px 0px rgb(255, 115, 0),
+                0px -20px 20px orange,
+                0px 0px 20px 0px gold,        
+                0 0px 50px 15px orange ;  
+            }
+            40%{
+                box-shadow: 
+                0px 0px 300000px 0px rgb(255, 145, 0),
+                0px -5px 10px 0px white,
+                0px -5px 2px 0px yellow,
+                0px -9px 2px 0px rgb(255, 115, 0),
+                0px 1px 2px 0px yellow,
+                1px 0px 1px 0px rgb(255, 115, 0),
+                -1px 0px 1px 0px rgb(255, 115, 0),
+                0px -20px 20px orange,
+                0px 0px 20px 0px gold,        
+                0 0px 50px 15px orange ;  
+            }
+            60%{
+                 box-shadow: 
+                0px 0px 300000px 0px rgb(255, 145, 0),
+                0px -5px 10px 0px white,
+                0px -6px 2px 0px yellow,
+                0px -10px 2px 0px rgb(255, 115, 0),
+                0px 1px 2px 0px yellow,
+                1px 0px 1px 0px rgb(255, 115, 0),
+                -1px 0px 1px 0px rgb(255, 115, 0),
+                0px -20px 20px orange,
+                0px 0px 20px 0px gold,        
+                0 0px 50px 15px orange ;  
+            }
+            80%{
+                box-shadow: 
+                0px 0px 300000px 0px rgb(255, 145, 0),
+                0px -5px 10px 0px white,
+                0px -7px 2px 0px yellow,
+                0px -11px 2px 0px rgb(255, 115, 0),
+                0px 1px 2px 0px yellow,
+                1px 0px 1px 0px rgb(255, 115, 0),
+                -1px 0px 1px 0px rgb(255, 115, 0),
+                0px -20px 20px orange,
+                0px 0px 20px 0px gold,        
+                0 0px 50px 15px orange ;
+            }
+            100%{
+                box-shadow: 
+                0px 0px 300000px 0px rgb(255, 145, 0),
+                0px -5px 10px 0px white,
+                0px -8px 2px 0px yellow,
+                0px -12px 2px 0px rgb(255, 115, 0),
+                0px 1px 2px 0px yellow,
+                1px 0px 1px 0px rgb(255, 115, 0),
+                -1px 0px 1px 0px rgb(255, 115, 0),
+                0px -20px 20px orange,
+                0px 0px 20px 0px gold,        
+                0 0px 50px 15px orange ;
+            }
+        }
+        
+        @keyframes kedip{
+            50% {opacity: 0.85;}
+        }
+       
+        .tiup-kedip{
+            animation: 
+            tiup 0.6s ease-out 1 alternate,
+            kedip 0.1s linear 6;
+
+        }
+        @keyframes tiup{
+            0%{
+                width:10px;
+                height: 20px;
+                position: absolute;
+                position: absolute;
+                inset-inline-start: 301px;
+                inset-block-start: 177px;
+                border-top-left-radius: 500%;
+                border-bottom-left-radius: 50px;
+                border-top-right-radius: 500%;
+                border-bottom-right-radius: 50px;
+                background-color: white;
+                transform: skewY(-10deg);
+                box-shadow: 
+                    0px 0px 300000px 0px rgb(255, 145, 0),
+                    0px -5px 10px 0px white,
+                    0px -2px 2px 0px yellow,
+                    0px -6px 2px 0px rgb(255, 115, 0),
+                    0px 1px 2px 0px yellow,
+                    1px 0px 1px 0px rgb(255, 115, 0),
+                    -1px 0px 1px 0px rgb(255, 115, 0),
+                    0px -20px 20px orange,
+                    0px 0px 20px 0px gold,        
+                    0 0px 50px 15px orange; 
+            }
+            5%{
+              
+                width:10px;
+                height: 20px;
+                position: absolute;
+                position: absolute;
+                inset-inline-start: 299px;
+                inset-block-start: 177px;
+                border-top-left-radius: 500%;
+                border-bottom-left-radius: 50px;
+                border-top-right-radius: 500%;
+                border-bottom-right-radius: 50px;
+                background-color: white;
+                transform: skewX(10deg);
+                box-shadow: 
+                    0px 0px 300000px 0px rgb(255, 145, 0),
+                    0px -5px 10px 0px white,
+                    0px -2px 2px 0px yellow,
+                    0px -6px 2px 0px rgb(255, 115, 0),
+                    0px 1px 2px 0px yellow,
+                    1px 0px 1px 0px rgb(255, 115, 0),
+                    -1px 0px 1px 0px rgb(255, 115, 0),
+                    0px -20px 20px orange,
+                    0px 0px 20px 0px gold,        
+                    0 0px 50px 15px orange;     
+            
+            }
+            10%{
+                width:10px;
+                height: 20px;
+                position: absolute;
+                position: absolute;
+                inset-inline-start: 302px;
+                inset-block-start: 177px;
+                border-top-left-radius: 500%;
+                border-bottom-left-radius: 50px;
+                border-top-right-radius: 500%;
+                border-bottom-right-radius: 50px;
+                background-color: white;
+                transform: skewX(-10deg);
+                box-shadow: 
+                    0px 0px 300000px 0px rgb(255, 145, 0),
+                    0px -5px 10px 0px white,
+                    0px -2px 2px 0px yellow,
+                    0px -6px 2px 0px rgb(255, 115, 0),
+                    0px 1px 2px 0px yellow,
+                    1px 0px 1px 0px rgb(255, 115, 0),
+                    -1px 0px 1px 0px rgb(255, 115, 0),
+                    0px -20px 20px orange,
+                    0px 0px 20px 0px gold,        
+                    0 0px 50px 15px orange;    
+            }
+            15%{
+                width:10px;
+                height: 20px;
+                position: absolute;
+                position: absolute;
+                inset-inline-start: 297px;
+                inset-block-start: 177px;
+                border-top-left-radius: 500%;
+                border-bottom-left-radius: 50px;
+                border-top-right-radius: 500%;
+                border-bottom-right-radius: 50px;
+                background-color: white;
+                transform: skewX(20deg);
+                box-shadow: 
+                    0px 0px 300000px 0px rgb(255, 145, 0),
+                    0px -5px 10px 0px white,
+                    0px -2px 2px 0px yellow,
+                    0px -6px 2px 0px rgb(255, 115, 0),
+                    0px 1px 2px 0px yellow,
+                    1px 0px 1px 0px rgb(255, 115, 0),
+                    -1px 0px 1px 0px rgb(255, 115, 0),
+                    0px -20px 20px orange,
+                    0px 0px 20px 0px gold,        
+                    0 0px 50px 15px orange;    
+            }
+            20%{
+                width:10px;
+                height: 20px;
+                position: absolute;
+                position: absolute;
+                inset-inline-start: 303px;
+                inset-block-start: 177px;
+                border-top-left-radius: 500%;
+                border-bottom-left-radius: 50px;
+                border-top-right-radius: 500%;
+                border-bottom-right-radius: 50px;
+                background-color: white;
+                transform: skewX(-20deg);
+                box-shadow: 
+                    0px 0px 300000px 0px rgb(255, 145, 0),
+                    0px -5px 10px 0px white,
+                    0px -2px 2px 0px yellow,
+                    0px -6px 2px 0px rgb(255, 115, 0),
+                    0px 1px 2px 0px yellow,
+                    1px 0px 1px 0px rgb(255, 115, 0),
+                    -1px 0px 1px 0px rgb(255, 115, 0),
+                    0px -20px 20px orange,
+                    0px 0px 20px 0px gold,        
+                    0 0px 50px 15px orange;    
+            }
+            25%{
+                width:10px;
+                height: 20px;
+                position: absolute;
+                position: absolute;
+                inset-inline-start: 295px;
+                inset-block-start: 177px;
+                border-top-left-radius: 500%;
+                border-bottom-left-radius: 50px;
+                border-top-right-radius: 500%;
+                border-bottom-right-radius: 50px;
+                background-color: white;
+                transform: skewX(30deg);
+                box-shadow: 
+                    0px 0px 300000px 0px rgb(255, 145, 0),
+                    0px -5px 10px 0px white,
+                    0px -2px 2px 0px yellow,
+                    0px -6px 2px 0px rgb(255, 115, 0),
+                    0px 1px 2px 0px yellow,
+                    1px 0px 1px 0px rgb(255, 115, 0),
+                    -1px 0px 1px 0px rgb(255, 115, 0),
+                    0px -20px 20px orange,
+                    0px 0px 20px 0px gold,        
+                    0 0px 50px 15px orange;     
+            } 
+            30%{
+                width:10px;
+                height: 20px;
+                position: absolute;
+                position: absolute;
+                inset-inline-start: 306px;
+                inset-block-start: 177px;
+                border-top-left-radius: 500%;
+                border-bottom-left-radius: 50px;
+                border-top-right-radius: 500%;
+                border-bottom-right-radius: 50px;
+                background-color: white;
+                transform: skewX(-30deg);
+                box-shadow: 
+                    0px 0px 300000px 0px rgb(255, 145, 0),
+                    0px -5px 10px 0px white,
+                    0px -2px 2px 0px yellow,
+                    0px -6px 2px 0px rgb(255, 115, 0),
+                    0px 1px 2px 0px yellow,
+                    1px 0px 1px 0px rgb(255, 115, 0),
+                    -1px 0px 1px 0px rgb(255, 115, 0),
+                    0px -20px 20px orange,
+                    0px 0px 20px 0px gold,        
+                    0 0px 50px 15px orange;
+            }
+            45%{
+                width:10px;
+                height: 15px;
+                position: absolute;
+                position: absolute;
+                inset-inline-start: 293px;
+                inset-block-start: 182px;
+                border-top-left-radius: 500%;
+                border-bottom-left-radius: 50px;
+                border-top-right-radius: 500%;
+                border-bottom-right-radius: 50px;
+                background-color: white;
+                transform: skewX(45deg);
+                box-shadow: 
+                    0px 0px 300000px 0px rgb(255, 145, 0),
+                    0px -5px 10px 0px white,
+                    0px -2px 2px 0px yellow,
+                    0px -6px 2px 0px rgb(255, 115, 0),
+                    0px 1px 2px 0px yellow,
+                    1px 0px 1px 0px rgb(255, 115, 0),
+                    -1px 0px 1px 0px rgb(255, 115, 0),
+                    0px -20px 20px orange,
+                    0px 0px 20px 0px gold,        
+                    0 0px 50px 15px orange;
+            }50%{
+                width:10px;
+                height: 15px;
+                position: absolute;
+                position: absolute;
+                inset-inline-start: 307px;
+                inset-block-start: 182px;
+                border-top-left-radius: 500%;
+                border-bottom-left-radius: 50px;
+                border-top-right-radius: 500%;
+                border-bottom-right-radius: 50px;
+                background-color: white;
+                transform: skewX(-45deg);
+                box-shadow: 
+                    0px 0px 300000px 0px rgb(255, 145, 0),
+                    0px -5px 10px 0px white,
+                    0px -2px 2px 0px yellow,
+                    0px -6px 2px 0px rgb(255, 115, 0),
+                    0px 1px 2px 0px yellow,
+                    1px 0px 1px 0px rgb(255, 115, 0),
+                    -1px 0px 1px 0px rgb(255, 115, 0),
+                    0px -20px 20px orange,
+                    0px 0px 20px 0px gold,        
+                    0 0px 50px 15px orange;
+            }
+            60%{
+                width:10px;
+                height:15px;
+                position: absolute;
+                position: absolute;
+                inset-inline-start: 302px;
+                inset-block-start: 182px;
+                border-top-left-radius: 500%;
+                border-bottom-left-radius: 50px;
+                border-top-right-radius: 500%;
+                border-bottom-right-radius: 50px;
+                background-color: white;
+                transform: skewX(-10deg);
+                box-shadow: 
+                    0px 0px 300000px 0px rgb(255, 145, 0),
+                    0px -5px 10px 0px white,
+                    0px -2px 2px 0px yellow,
+                    0px -6px 2px 0px rgb(255, 115, 0),
+                    0px 1px 2px 0px yellow,
+                    1px 0px 1px 0px rgb(255, 115, 0),
+                    -1px 0px 1px 0px rgb(255, 115, 0),
+                    0px -20px 20px orange,
+                    0px 0px 20px 0px gold,        
+                    0 0px 50px 15px orange;   
+            } 70%{
+                width:10px;
+                height:10px;
+                position: absolute;
+                position: absolute;
+                inset-inline-start: 301px;
+                inset-block-start: 187px;
+                border-top-left-radius: 500%;
+                border-bottom-left-radius: 50px;
+                border-top-right-radius: 500%;
+                border-bottom-right-radius: 50px;
+                background-color: white;
+                transform: skewX(10deg);
+                box-shadow: 
+                    0px 0px 300000px 0px rgb(255, 145, 0),
+                    0px -5px 10px 0px white,
+                    0px -2px 2px 0px yellow,
+                    0px -6px 2px 0px rgb(255, 115, 0),
+                    0px 1px 2px 0px yellow,
+                    1px 0px 1px 0px rgb(255, 115, 0),
+                    -1px 0px 1px 0px rgb(255, 115, 0),
+                    0px -20px 20px orange,
+                    0px 0px 20px 0px gold,        
+                    0 0px 50px 15px orange;
+            }
+            80%{
+                width:10px;
+                height:10px;
+                position: absolute;
+                position: absolute;
+                inset-inline-start: 301px;
+                inset-block-start: 187px;
+                border-top-left-radius: 500%;
+                border-bottom-left-radius: 50px;
+                border-top-right-radius: 500%;
+                border-bottom-right-radius: 50px;
+                background-color: white;
+                transform: skewX(-10deg);
+                box-shadow: 
+                    0px 0px 300000px 0px rgb(255, 145, 0),
+                    0px -5px 10px 0px white,
+                    0px -2px 2px 0px yellow,
+                    0px -6px 2px 0px rgb(255, 115, 0),
+                    0px 1px 2px 0px yellow,
+                    1px 0px 1px 0px rgb(255, 115, 0),
+                    -1px 0px 1px 0px rgb(255, 115, 0),
+                    0px -20px 20px orange,
+                    0px 0px 20px 0px gold,        
+                    0 0px 50px 15px orange;
+
+            }
+            90%{
+                width:5px;
+                height:5px;
+                position: absolute;
+                position: absolute;
+                inset-inline-start: 302px;
+                inset-block-start: 192px;
+                border-top-left-radius: 500%;
+                border-bottom-left-radius: 50px;
+                border-top-right-radius: 500%;
+                border-bottom-right-radius: 50px;
+                background-color: white;
+                transform: skewX(10deg);
+                box-shadow: 
+                    0px 0px 300000px 0px rgb(255, 145, 0),
+                    0px -5px 10px 0px white,
+                    0px -2px 2px 0px yellow,
+                    0px -6px 2px 0px rgb(255, 115, 0),
+                    0px 1px 2px 0px yellow,
+                    1px 0px 1px 0px rgb(255, 115, 0),
+                    -1px 0px 1px 0px rgb(255, 115, 0),
+                    0px -20px 20px orange,
+                    0px 0px 20px 0px gold,        
+                    0 0px 50px 15px orange;
+            }
+            95%{
+                width:3px;
+                height:3px;
+                position: absolute;
+                position: absolute;
+                inset-inline-start: 302px;
+                inset-block-start: 195px;
+                border-top-left-radius: 500%;
+                border-bottom-left-radius: 50px;
+                border-top-right-radius: 500%;
+                border-bottom-right-radius: 50px;
+                background-color: white;
+                transform: skewX(-10deg);
+                box-shadow: 
+                    0px 0px 300000px 0px rgb(255, 145, 0),
+                    0px -5px 10px 0px white,
+                    0px -2px 2px 0px yellow,
+                    0px -6px 2px 0px rgb(255, 115, 0),
+                    0px 1px 2px 0px yellow,
+                    1px 0px 1px 0px rgb(255, 115, 0),
+                    -1px 0px 1px 0px rgb(255, 115, 0),
+                    0px -20px 20px orange,
+                    0px 0px 20px 0px gold,        
+                    0 0px 50px 15px orange;
+            }
+            100%{
+                width:0px;
+                height:0px;
+                position: absolute;
+                position: absolute;
+                inset-inline-start: 301px;
+                inset-block-start: 187px;
+                border-top-left-radius: 500%;
+                border-bottom-left-radius: 50px;
+                border-top-right-radius: 500%;
+                border-bottom-right-radius: 50px;
+                background-color: white;
+                transform: skewX(-10deg);
+                box-shadow: 
+                    0px 0px 300000px 0px rgb(255, 145, 0),
+                    0px -5px 10px 0px white,
+                    0px -2px 2px 0px yellow,
+                    0px -6px 2px 0px rgb(255, 115, 0),
+                    0px 1px 2px 0px yellow,
+                    1px 0px 1px 0px rgb(255, 115, 0),
+                    -1px 0px 1px 0px rgb(255, 115, 0),
+                    0px -20px 20px orange,
+                    0px 0px 20px 0px gold,        
+                    0 0px 50px 15px orange;
+            }
+        }
+ 
+
+        @media(max-width : 1000px) {
+            .camera{
+                display: none;
+            }
+        }
+        audio{
+          position: absolute;
+          inset-inline-start: 150px;
+          inset-block-start: 550px;
+        }
+        
+        .loopy{
+            width: 150px;
+            height: 120px;
+            background-color: pink;
+            position: absolute;
+            inset-inline-start: 1050px;
+            inset-block-start: 120px;
+            border-radius: 100%;
+            
+        }
+        .loopy::after{
+            content: '';
+            width: 160px;
+            height: 120px;
+            background-color: pink;
+            position: absolute;
+            border-radius: 500%;
+            inset-block-start: 25px;
+            inset-inline-start: -5px;
+        }
+        .loopy .pipi{
+            width: 35px;
+            height: 25px;
+            position: absolute;
+            z-index: 7;
+            background-color: #ff7287;
+            filter: blur(9px);
+            opacity: 0.5;
+            inset-inline-start: 20px;
+            inset-block-start: 90px;
+            border-radius: 50%;
+       }
+       .loopy .pipi2{
+            width: 35px;
+            height: 25px;
+            position: absolute;
+            z-index: 7;
+            background-color: #ff7287;
+            filter: blur(9px);
+            opacity: 0.5;
+            inset-inline-start: 105px;
+            inset-block-start: 90px;
+            border-radius: 50%;
+       }
+       .loopy .mata1{
+            background-color: #fafaf9;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            z-index: 6 ;
+            position: absolute;
+            inset-block-start: 55px;
+            inset-inline-start: 45px;
+            border-top: 2px #1d1a1d solid;
+            border-left: 2px #1d1a1d solid;
+            border-right: 8px #1d1a1d solid;
+            border-bottom: 8px #1d1a1d solid; 
+        }
+        .loopy .mata2{
+            background-color: #fafaf9;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            z-index: 6 !important;
+            position: absolute;
+            inset-block-start: 55px;
+            inset-inline-start: 95px;
+            border-top: 2px #1d1a1d solid;
+            border-left: 2px #1d1a1d solid;
+            border-right: 8px #1d1a1d solid;
+            border-bottom: 8px #1d1a1d solid; 
+
+        }
+        .loopy .hidung{
+            background-color: #76161a;
+            width: 25px;
+            height: 20px;
+            position: absolute;
+            z-index: 6;
+            inset-block-start: 75px;
+            inset-inline-start: 68px;
+            border-radius: 40% 40% 50% 50%;
+        }
+        .loopy .mulut{
+             background-color: #c44e58;
+            width: 15px;
+            height: 3px;
+            position: absolute;
+            z-index: 6;
+            inset-block-start: 105px;
+            inset-inline-start: 73px;
+            border-radius: 80% 80% 80% 80%;
+            border-left: 0px ;
+            border-bottom: 10px #c44e58 solid ;
+            border-right: 0px #c44e58 solid ;
+            border-top: 0px  !important;
+            animation: mulut 2s infinite;
+        }
+        .loopy .ear{
+            width: fit-content;
+            height: fit-content;
+            border-radius: 100% 100% 80% 80%;
+            background-color:pink ;
+            position: relative;
+            z-index: 10;
+            border-top: 10px pink solid ; 
+            border-left: 5px pink solid ; 
+            border-right: 5px pink solid ; 
+            inset-inline-start: 110px;
+            inset-block-start: 0px;
+           
+            transform: rotate(25deg);
+       }
+        .loopy .ear .inner_ear, .loopy .ear1 .inner_ear1{
+            width: 25px;
+            height: 20px;
+            border-radius: 100% 100% 60% 60%;
+            background-color: #efebe1;
+            /* box-shadow: 0px -2px 5px -1px #430b0632, -2px 0px 5px -1px #430b065d , 2px 0px 5px -1px #430b065d; */
+            filter: blur(0.5px);
+            z-index: 100;
+       }
+       .loopy .ear1{
+            width: fit-content;
+            height: fit-content;
+            border-radius: 100% 100% 80% 80%;
+            background-color:pink ;
+            position: relative;
+            z-index: 10;
+            border-top: 10px pink solid ; 
+            border-left: 5px pink solid ; 
+            border-right: 5px pink solid ; 
+            inset-inline-start: 10px;
+            inset-block-start: -30px;
+            transform: rotate(-30deg);
+       }
+       
+        @keyframes mulut{
+            50%{
+            
+            background-color: white;
+            width: 30px;
+            height: 5px;
+            position: absolute;
+            z-index: 6;
+            inset-block-start: 103px;
+            inset-inline-start: 66px;
+            border-radius: 80% 80% 80% 80%;
+            border-left: 0px ;
+            border-bottom: 20px #c44e58 solid ;
+            border-right: 0px #c44e58 solid ;
+            border-top: 0px  !important;
+        
+            }
+
+        }
+        /* .putih{
+            width:10px;
+            height: 20px;
+            position: absolute;
+            position: absolute;
+            inset-inline-start: 299px;
+            inset-block-start: 177px;
+            border-top-left-radius: 500%;
+            border-bottom-left-radius: 50px;
+            border-top-right-radius: 500%;
+            border-bottom-right-radius: 50px;
+            background-color: white;
+            transform: skewX(5deg);
+            box-shadow: 
+                0px 0px 300000px 0px rgb(255, 145, 0),
+                0px -5px 10px 0px white,
+                0px -2px 2px 0px yellow,
+                0px -6px 2px 0px rgb(255, 115, 0),
+                0px 1px 2px 0px yellow,
+                1px 0px 1px 0px rgb(255, 115, 0),
+                -1px 0px 1px 0px rgb(255, 115, 0),
+                0px -20px 20px orange,
+                0px 0px 20px 0px gold,        
+                0 0px 50px 15px orange;     
+        } */
+        /* .putih{
+            width:15px;
+            height: 20px;
+            position: absolute;
+            position: absolute;
+            inset-inline-start: 295px;
+            inset-block-start: 177px;
+            border-top-left-radius: 500%;
+            border-bottom-left-radius: 50px;
+            border-top-right-radius: 500%;
+            border-bottom-right-radius: 50px;
+            background-color: white;
+            transform: skewX(10deg);
+            box-shadow: 
+                0px 0px 300000px 0px rgb(255, 145, 0),
+                0px -5px 10px 0px white,
+                0px -2px 2px 0px yellow,
+                0px -6px 2px 0px rgb(255, 115, 0),
+                0px 1px 2px 0px yellow,
+                1px 0px 1px 0px rgb(255, 115, 0),
+                -1px 0px 1px 0px rgb(255, 115, 0),
+                0px -20px 20px orange,
+                0px 0px 20px 0px gold,        
+                0 0px 50px 15px orange;     
+        } */
+         .mati{
+            opacity: 0;
+         }
+       </style>
+</head>
+<body>
+    <header>
+        <p class="bitcount-prop-single" id="ucapan" class="border"></p>
+        </p>
+        
+        
+    </header>
+    <main>
+        <section class="cake" id="cake">
+            <div class="candle" id="candle">
+                <div class="putih nyala-kedip" id="flame"></div>
+                
+                <div class="sumbu"></div>
+                <div class="body"></div>
+                
+            </div>
+            <div class="inner">
+                <div class="inner1"></div>
+                <div class="inner2"></div>
+                <div class="inner3"></div>
+                <div class="inner4"></div>
+                <div class="inner5"></div>
+            </div>
+            <div class="krim_atas">
+            </div>
+            <div class="upcake"></div>
+            <div class="filling"></div>
+            <div class="base_cake">
+                <div class="mata1"></div>
+                <div class="mata2"></div>
+                <div class="hidung"></div>
+                <div class="mulut"></div>
+                
+                <div class="pipi"></div>
+                <div class="pipi2"></div>
+                
+            </div>
+            <div class="ear">
+                <div class="telinga">
+                    <div class="inner_telinga"></div>
+                </div>
+                <div class="telinga1">
+                    <div class="inner_telinga1"></div>
+                </div>
+            </div>
+            
+            <div class="plate"></div>
+            <audio autoplay id="audio" src="Happy Birthday (Piano Version) [vhVBWw6rId0].mp3">
+            </audio>
+        </section>
+        <section class="camera" id="camera">
+            <div class="luar">
+                <div class="middle">
+                    <div class="dalam" autoplay playinsine>
+                        <video src="" height="100%" width="100%" id="video"></video>
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div class="loopy">
+      <div class="mata1"></div>
+                <div class="mata2"></div>
+                <div class="hidung"></div>
+                <div class="mulut"></div>
+                
+                <div class="pipi"></div>
+                <div class="pipi2"></div>
+                <div class="ear">
+                    <div class="inner_ear"></div>
+                </div>
+                <div class="ear1">
+                    <div class="inner_ear1"></div>
+                </div>
+    </div>
+    <script>
+        
+        const video= document.getElementById("video");
+        navigator.mediaDevices.getUserMedia({video:true})
+            .then(stream=>{
+                video.srcObject = stream;
+                video.play();
+        })
+
+        async function ketik() {
+            const ucapan = document.getElementById("ucapan");
+            const text ="Happy Birthday!";
+            ucapan.innerHTML="";
+            for (const char of text ){
+                ucapan.innerHTML+=char;
+                await new Promise(resolve=>setTimeout(resolve, 300));
+            }
+            setTimeout(ketik, 2000);
+        }
+        ketik();
+        function fungsiAudio(callback) {
+            setTimeout(() => {
+                const audio=document.getElementById("audio");
+                audio.play();
+                callback();
+            }, 15000);
+        }
+        async function detect() {
+            const candle= document.getElementById("flame");
+            const audio=document.getElementById("audio");
+            audio.pause();
+            const stream = await navigator.mediaDevices.getUserMedia({audio:true})// minta akses 
+            const context = new (window.AudioContext)(); // untuk bikin efek, analisis, memodifikasi audio 
+            const mic = context.createMediaStreamSource(stream); // input audio nya 
+            const analyser = context.createAnalyser(); // analisis frekuensi dan amplitudo 
+            mic.connect(analyser);
+            const data = new Uint8Array(analyser.frequencyBinCount); // tempat hasil analisis audio (amplitudo setiap frekuensi)
+            let blowing = false;
+            let blowStartTime =0;
+            await new Promise(resolve=>{
+                function detectBlow() {
+                    analyser.getByteFrequencyData(data)// isi array data yang tadi dari hasil amplitudonya 
+                    const volume = data.reduce ((a,b)=> a+b)/data.length;
+                    const flame = document.getElementById("flame")
+                    if (volume>20){
+                        if (!blowing){
+                            blowStartTime=Date.now();
+                            flame.classList.replace("nyala-kedip", "tiup-kedip");
+                            blowing = true;
+                        }
+                        const duration = (Date.now()-blowStartTime)/1000;
+                        if (duration>=0.6){
+                            flame.classList.replace("tiup-kedip","mati");
+                            stream.getTracks().forEach(track=>track.stop());
+                            audio.src="Yayyy_ Sound Effect [8SoovMIylmA].mp3";
+                            audio.currentTime = 0;
+                            audio.play();
+                            resolve();
+                        }
+                    }
+                    else{
+                        if (blowing){
+                            blowing=false;
+                            blowStartTime=null;
+                            flame.classList.replace("tiup-kedip", "nyala-kedip");
+                        }
+                    } 
+                    requestAnimationFrame(detectBlow);
+                }
+                detectBlow()
+            })
+        }
+        fungsiAudio(detect)
+        
+       
+
+        
+    </script>
+</body>
+</html>
